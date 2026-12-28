@@ -4,8 +4,8 @@
 		AboutTextCard,
 		AboutTechStackCard,
 		techCategories as techCategoriesData
-	} from '$lib/components/bento-grid';
-	import { cn } from '$lib/utils';
+	} from '#lib/components/bento-grid/index.ts';
+	import { cn } from '#lib/utils.ts';
 
 	let { class: className }: { class?: string } = $props();
 

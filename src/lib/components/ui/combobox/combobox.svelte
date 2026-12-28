@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Command from '$lib/components/ui/command/index.js';
-	import * as Drawer from '$lib/components/ui/drawer/index.js';
-	import * as Popover from '$lib/components/ui/popover/index.js';
-	import { useIsMobile } from '$lib/hooks/isMobile.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Command from '#lib/components/ui/command/index.js';
+	import * as Drawer from '#lib/components/ui/drawer/index.js';
+	import * as Popover from '#lib/components/ui/popover/index.js';
+	import { useIsMobile } from '#lib/hooks/isMobile.svelte.ts';
 
 	const mobile = useIsMobile();
 

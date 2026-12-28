@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { BlogPost } from '$lib/blog/types';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card/index.js';
-	import MagicCard from '$lib/components/ui/magic-card/magic-card.svelte';
-	import ShineBorder from '$lib/components/ui/shine-border/shine-border.svelte';
+	import type { BlogPost } from '#lib/blog/types.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import MagicCard from '#lib/components/ui/magic-card/magic-card.svelte';
+	import ShineBorder from '#lib/components/ui/shine-border/shine-border.svelte';
 
 	let { post }: { post: BlogPost } = $props();
 </script>

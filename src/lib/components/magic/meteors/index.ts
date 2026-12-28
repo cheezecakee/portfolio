@@ -1,2 +1,2 @@
-import Meteors from "./meteors.svelte";
+import Meteors from './meteors.svelte';
 export { Meteors };

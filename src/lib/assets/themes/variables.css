@@ -110,7 +110,7 @@
 }
 
 .token.inserted {
-	color: var(--ctp-green)
+	color: var(--ctp-green);
 }
 
 /* Other */
@@ -122,4 +122,3 @@
 .token.italic {
 	font-style: italic;
 }
-

@@ -24,4 +24,3 @@ export type Navs = {
 	navbar: PageNav[];
 	contact: (ExternalNav | ModalNav)[];
 };
-

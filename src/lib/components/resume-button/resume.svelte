@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-	import resumeEn from '$lib/assets/resume/resume.pdf';
-	import resumePt from '$lib/assets/resume/resume-portuguese.pdf';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+	import resumeEn from '#lib/assets/resume/resume.pdf';
+	import resumePt from '#lib/assets/resume/resume-portuguese.pdf';
 	import Button from '../ui/button/button.svelte';
 </script>
 

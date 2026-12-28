@@ -1,5 +1,5 @@
 <script>
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils.ts';
 
 	let { title = '', description = '', showTitle = true, className = '' } = $props();
 

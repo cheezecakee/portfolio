@@ -4,7 +4,7 @@
 
 	import { timelineContext } from './timeline-context.svelte';
 
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils.ts';
 
 	type TimelineProps = WithElementRef<HTMLAttributes<HTMLDivElement>> & {
 		defaultValue?: number;

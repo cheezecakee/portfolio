@@ -1,14 +1,14 @@
 <script lang="ts">
 	import '../app.css';
 	// import { MoonIcon, SunIcon } from 'phosphor-svelte';
-	import '$lib/assets/themes/mocha.css';
-	// import latte from '$lib/assets/themes/latte.css?url';
-	import favicon from '$lib/assets/favicon.svg';
-	import { DockMenu } from '$lib/components/dock-menu';
-	import { Toaster } from '$lib/components/ui/sonner';
-	import Header from '$lib/components/header/header.svelte';
+	import '#lib/assets/themes/mocha.css';
+	// import latte from '#lib/assets/themes/latte.css?url';
+	import favicon from '#lib/assets/favicon.svg';
+	import { DockMenu } from '#lib/components/dock-menu/index.ts';
+	import { Toaster } from '#lib/components/ui/sonner/index.ts';
+	import Header from '#lib/components/header/header.svelte';
 	import { onMount } from 'svelte';
-	import { ResumeButton } from '$lib/components/resume-button';
+	import { ResumeButton } from '#lib/components/resume-button/index.ts';
 	import { page } from '$app/state';
 
 	let { children, data } = $props();

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { AboutSection, BlogSection, ProjectsSection } from '$lib/sections';
+	import { AboutSection, BlogSection, ProjectsSection } from '#lib/sections/index.ts';
 
 	let { data } = $props();
 </script>

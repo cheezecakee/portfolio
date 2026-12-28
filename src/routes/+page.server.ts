@@ -1,4 +1,4 @@
-import { GITHUB_TOKEN } from '$env/static/private';
+import { GITHUB_TOKEN } from '$app/env/private';
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
@@ -30,12 +30,7 @@ export interface ProcessedProject {
 }
 
 // Featured projects list
-const FEATURED_PROJECTS = [
-	'boba',
-	'mpris-daemon',
-	'eww-notify-go',
-	'discordBot-speech-nlp',
-];
+const FEATURED_PROJECTS = ['boba', 'mpris-daemon', 'eww-notify-go', 'discordBot-speech-nlp'];
 
 async function fetchGitHubRepos(username: string): Promise<GitHubRepo[]> {
 	const apiUrl = `https://api.github.com/users/${username}/repos`;
@@ -48,8 +43,8 @@ async function fetchGitHubRepos(username: string): Promise<GitHubRepo[]> {
 
 	const response = await fetch(`${apiUrl}?${params}`, {
 		headers: {
-			'Authorization': `Bearer ${GITHUB_TOKEN}`,
-			'Accept': 'application/vnd.github+json',
+			Authorization: `Bearer ${GITHUB_TOKEN}`,
+			Accept: 'application/vnd.github+json',
 			'X-GitHub-Api-Version': '2022-11-28',
 			'User-Agent': 'Portfolio-App'
 		}
@@ -65,9 +60,8 @@ async function fetchGitHubRepos(username: string): Promise<GitHubRepo[]> {
 
 function processRepoData(repos: GitHubRepo[]): ProcessedProject[] {
 	// Filter to only include featured projects
-	const featuredRepos = repos.filter(repo => 
-		FEATURED_PROJECTS.includes(repo.name) &&
-		repo.description
+	const featuredRepos = repos.filter(
+		(repo) => FEATURED_PROJECTS.includes(repo.name) && repo.description
 	);
 
 	// Sort featured repos to match the order in FEATURED_PROJECTS array
@@ -77,7 +71,7 @@ function processRepoData(repos: GitHubRepo[]): ProcessedProject[] {
 		return indexA - indexB;
 	});
 
-	return sortedFeaturedRepos.map(repo => ({
+	return sortedFeaturedRepos.map((repo) => ({
 		id: repo.id,
 		title: formatRepoName(repo.name),
 		description: repo.description || 'No description available',
@@ -94,21 +88,21 @@ function processRepoData(repos: GitHubRepo[]): ProcessedProject[] {
 function formatRepoName(name: string): string {
 	return name
 		.split('-')
-		.map(word => word.charAt(0).toUpperCase() + word.slice(1))
+		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
 		.join(' ');
 }
 
 function extractLanguages(repo: GitHubRepo): string[] {
 	const languages = [];
-	
+
 	if (repo.language) {
 		languages.push(repo.language);
 	}
-	
+
 	if (repo.topics && repo.topics.length > 0) {
 		languages.push(...repo.topics.slice(0, 3));
 	}
-	
+
 	return languages;
 }
 
@@ -119,10 +113,10 @@ export const load: PageServerLoad = async () => {
 		const projects = processRepoData(repos);
 
 		// Log missing projects for debugging
-		const missingProjects = FEATURED_PROJECTS.filter(projectName => 
-			!repos.some(repo => repo.name === projectName)
+		const missingProjects = FEATURED_PROJECTS.filter(
+			(projectName) => !repos.some((repo) => repo.name === projectName)
 		);
-		
+
 		if (missingProjects.length > 0) {
 			console.warn('Featured projects not found:', missingProjects);
 		}
@@ -137,7 +131,7 @@ export const load: PageServerLoad = async () => {
 		};
 	} catch (err) {
 		console.error('Error loading GitHub projects:', err);
-		
+
 		// Return empty state instead of throwing error for better UX
 		return {
 			projects: [],

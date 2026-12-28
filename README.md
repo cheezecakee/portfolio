@@ -21,7 +21,9 @@ bun dev       # or npm run dev
 ```
 
 ## Deployment
+
 This project is deployed on Vercel. For production:
+
 ```bash
 bun build
 ```
@@ -35,39 +37,3 @@ This project is licensed under the [MIT License](./LICENSE).
 - Background Ripple & Shimmer Button adapted from:
   - [Aceternity UI by @mannupaaji](https://github.com/mannupaaji/aceternity-ui)
   - [Animation-Svelte by Sikandar.S.Bhide](https://github.com/SikandarSBhide/animation-svelte)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

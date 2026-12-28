@@ -5,4 +5,4 @@ export const GITHUB_URL = 'https://github.com/cheezecakee' as const;
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/anabel-pereira-moraes-00806a156/' as const;
 export const EMAIL_URL = 'anabel.pmoraes@gmail.com' as const;
 
-export const NAVBAR = [NAV_ABOUT, NAV_PROJECTS,NAV_BLOG];
+export const NAVBAR = [NAV_ABOUT, NAV_PROJECTS, NAV_BLOG];

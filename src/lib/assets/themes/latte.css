@@ -1,10 +1,10 @@
-code[class*="language-"],
-pre[class*="language-"] {
+code[class*='language-'],
+pre[class*='language-'] {
 	color: #4c4f69;
 }
 
-:not(pre) > code[class*="language-"],
-pre[class*="language-"] {
+:not(pre) > code[class*='language-'],
+pre[class*='language-'] {
 	background: #e6e9ef;
 }
 
@@ -120,7 +120,7 @@ pre[class*="language-"] {
 }
 
 .token.inserted {
-	color: #40a02b
+	color: #40a02b;
 }
 
 /* Other */
@@ -132,4 +132,3 @@ pre[class*="language-"] {
 .token.italic {
 	font-style: italic;
 }
-

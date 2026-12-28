@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { BentoGrid, BlogArchiveCard, BlogLatestCard } from '$lib/components/bento-grid';
-	import { getPosts } from '$lib/blog/parser';
-	import { useIsMobile } from '$lib/hooks/isMobile.svelte';
-	import { cn } from '$lib/utils';
+	import { BentoGrid, BlogArchiveCard, BlogLatestCard } from '#lib/components/bento-grid/index.ts';
+	import { getPosts } from '#lib/blog/parser.ts';
+	import { useIsMobile } from '#lib/hooks/isMobile.svelte.ts';
+	import { cn } from '#lib/utils.ts';
 
 	let { class: className }: { class?: string } = $props();
 

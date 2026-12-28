@@ -22,6 +22,8 @@
 		"@lucide/svelte": "^1.7.0",
 		"@sveltejs/adapter-vercel": "^7.0.5",
 		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/load-config": "^0.2.2",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",
 		"@tailwindcss/forms": "^0.5.11",
 		"@tailwindcss/typography": "^0.5.19",
@@ -43,7 +45,7 @@
 		"prettier-plugin-svelte": "^3.5.1",
 		"prettier-plugin-tailwindcss": "^0.7.2",
 		"svelte": "^5.63.0",
-		"svelte-check": "^4.4.5",
+		"svelte-check": "^4.7.5",
 		"svelte-sonner": "^1.1.0",
 		"tailwind-variants": "^3.2.2",
 		"tailwindcss": "^4.2.1",
@@ -69,5 +71,9 @@
 		"sveltekit-superforms": "^2.30.0",
 		"tailwind-merge": "^3.5.0",
 		"zod": "^4.3.6"
+	},
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
 	}
 }

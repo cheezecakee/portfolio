@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { getPosts } from '$lib/blog/parser';
+	import { getPosts } from '#lib/blog/parser.ts';
 
 	const posts = getPosts();
 	const post = posts.find((p) => p.slug === page.params.slug);

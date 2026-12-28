@@ -1,7 +1,7 @@
-import { RESEND_API_KEY } from '$env/static/private';
+import { RESEND_API_KEY } from '$app/env/private';
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { FormSchema } from '$lib/components/contact/contact-schema.js';
+import { FormSchema } from '#lib/components/contact/contact-schema.js';
 import { Resend } from 'resend';
 
 const resend = new Resend(RESEND_API_KEY);
@@ -40,19 +40,12 @@ export const POST: RequestHandler = async ({ request }) => {
 
 		if (result.error) {
 			console.error('Resend error:', result.error);
-			return json(
-				{ error: 'Failed to send email' },
-				{ status: 500 }
-			);
+			return json({ error: 'Failed to send email' }, { status: 500 });
 		}
 
 		return json({ success: true, message: 'Email sent successfully!' });
-
 	} catch (error) {
 		console.error('Server error:', error);
-		return json(
-			{ error: 'Internal server error' },
-			{ status: 500 }
-		);
+		return json({ error: 'Internal server error' }, { status: 500 });
 	}
 };

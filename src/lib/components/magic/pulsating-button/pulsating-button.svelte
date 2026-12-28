@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn } from "$lib/utils";
-	import type { Snippet } from "svelte";
+	import { cn } from '#lib/utils.ts';
+	import type { Snippet } from 'svelte';
 
 	interface PulsatingButtonProps {
 		children: Snippet;
@@ -12,15 +12,15 @@
 	let {
 		class: className,
 		children,
-		pulseColor = "#808080",
-		duration = "1.5s",
+		pulseColor = '#808080',
+		duration = '1.5s',
 		...props
 	}: PulsatingButtonProps = $props();
 </script>
 
 <button
 	class={cn(
-		"bg-primary text-primary-foreground relative flex cursor-pointer items-center justify-center rounded-lg px-4 py-2 text-center",
+		'relative flex cursor-pointer items-center justify-center rounded-lg bg-primary px-4 py-2 text-center text-primary-foreground',
 		className
 	)}
 	style="--pulse-color: {pulseColor}; --duration: {duration};"
@@ -30,6 +30,6 @@
 		{@render children()}
 	</div>
 	<div
-		class="animate-pulse-ring absolute top-1/2 left-1/2 size-full -translate-x-1/2 -translate-y-1/2 rounded-lg bg-inherit"
+		class="absolute top-1/2 left-1/2 size-full -translate-x-1/2 -translate-y-1/2 animate-pulse-ring rounded-lg bg-inherit"
 	></div>
 </button>

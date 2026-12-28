@@ -7,13 +7,13 @@
 		UserIcon,
 		ChatTextIcon
 	} from 'phosphor-svelte';
-	import * as Tooltip from '$lib/components/ui/tooltip';
-	import Separator from '$lib/components/ui/separator/separator.svelte';
-	import { ContactModal } from '$lib/components/contact';
+	import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
+	import Separator from '#lib/components/ui/separator/separator.svelte';
+	import { ContactModal } from '#lib/components/contact/index.ts';
 	import Dock from './dock.svelte';
 	import DockIcon from './dock-icon.svelte';
-	import type { Navs, NavItem, PageNav } from '$lib/types';
-	import * as NavURL from '$lib/constants/navigation';
+	import type { Navs, NavItem, PageNav } from '#lib/types.ts';
+	import * as NavURL from '#lib/constants/navigation.ts';
 	import { goto } from '$app/navigation';
 
 	interface Props {

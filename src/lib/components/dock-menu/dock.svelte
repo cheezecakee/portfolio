@@ -2,7 +2,7 @@
 	import { Motion } from 'svelte-motion';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { cva } from 'class-variance-authority';
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils.ts';
 	import Lamp from './lamp.svelte';
 
 	const isDesktop = new MediaQuery('(min-width: 640px)');

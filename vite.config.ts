@@ -1,10 +1,33 @@
+import adapter from '@sveltejs/adapter-vercel';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import { mdsvex } from 'mdsvex';
+import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'path';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit(), devtoolsJson()],
+	plugins: [
+		tailwindcss(),
+		sveltekit({
+			// Consult https://svelte.dev/docs/kit/integrations
+			// for more information about preprocessors
+			extensions: ['.svelte', '.svx', '.md'],
+			preprocess: [
+				vitePreprocess(),
+				mdsvex({
+					extensions: ['.svx', '.md'],
+					layout: { blog: resolve(__dirname, './src/lib/blog/layout.svelte') }
+				})
+			],
+			adapter: adapter({ runtime: 'nodejs22.x' })
+		}),
+		devtoolsJson()
+	],
 	test: {
 		expect: { requireAssertions: true },
 		projects: [
@@ -35,4 +58,3 @@ export default defineConfig({
 		]
 	}
 });
-

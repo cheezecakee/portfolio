@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { SpeedDial, SpeedDialTrigger, Listgroup, ListgroupItem } from 'flowbite-svelte';
-	import CVIcon from '$lib/components/icons/CVIcon.svelte';
-	import resumeEn from '$lib/assets/resume/resume.pdf';
-	import resumePt from '$lib/assets/resume/resume-portuguese.pdf';
+	import CVIcon from '#lib/components/icons/CVIcon.svelte';
+	import resumeEn from '#lib/assets/resume/resume.pdf';
+	import resumePt from '#lib/assets/resume/resume-portuguese.pdf';
 </script>
 
 <SpeedDialTrigger class="group relative !m-0 flex items-center justify-center !p-0">

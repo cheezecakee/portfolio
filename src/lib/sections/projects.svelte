@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { BentoGrid, ProjectCard } from '$lib/components/bento-grid';
-	import MagicCard from '$lib/components/ui/magic-card/magic-card.svelte';
-	import { cn } from '$lib/utils';
+	import { BentoGrid, ProjectCard } from '#lib/components/bento-grid/index.ts';
+	import MagicCard from '#lib/components/ui/magic-card/magic-card.svelte';
+	import { cn } from '#lib/utils.ts';
 
 	let {
 		class: className,

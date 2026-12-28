@@ -7,8 +7,8 @@
 		LinkedinLogoIcon,
 		ChatTextIcon
 	} from 'phosphor-svelte';
-	import { ContactModal } from '$lib/components/contact';
-	import { ResumeButton } from '$lib/components/resume-button';
+	import { ContactModal } from '#lib/components/contact/index.ts';
+	import { ResumeButton } from '#lib/components/resume-button/index.ts';
 	import { onMount } from 'svelte';
 
 	let { activeSection = $bindable(1), formData = $bindable(null), sectionProgress = 0 } = $props();
