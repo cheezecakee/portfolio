@@ -108,7 +108,7 @@
 
     <!-- Main -->
     <main
-        class="sm-pt-header-height-sm mx-auto w-full max-w-6xl flex-1 overflow-x-hidden overflow-y-auto pt-header-height pb-40 md:border-x"
+        class="mx-auto w-full max-w-6xl flex-1 overflow-x-hidden overflow-y-auto pt-header-height pb-40 md:border-x"
     >
         {@render children?.()}
     </main>

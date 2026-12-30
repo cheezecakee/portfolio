@@ -88,7 +88,7 @@
 }
 
 @theme inline {
-	--header-height: 9.25rem;
+	--header-height: 2.5rem;
 
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
