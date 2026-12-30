@@ -47,9 +47,7 @@
                 {#each posts.slice(0, 1) as post}
                     <div class="flex flex-col gap-2 bg-background">
                         <h3 class="text-lg font-bold">
-                            <a href="/blog/{post.slug}" class="hover:underline">
-                                {post.meta.title}
-                            </a>
+                            {post.meta.title}
                         </h3>
                         <time datetime={post.meta.date} class="block text-xs text-muted-foreground">
                             {new Date(post.meta.date).toLocaleDateString('en-US', {

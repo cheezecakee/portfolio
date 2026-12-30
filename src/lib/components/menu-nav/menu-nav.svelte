@@ -50,7 +50,7 @@
         <Button
             variant="outline"
             size="lg"
-            class={cn('rounded-none border-foreground text-foreground', isActive && 'border-b-4 border-pink-200')}
+            class={cn('rounded-none border-foreground text-foreground', isActive && 'shadow-[inset_0_-4px_0_var(--color-pink-200)] border-pink-200')}
             aria-label={navItem.label}
             href={sectionToHash[navItem.label]}
         >

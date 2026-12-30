@@ -4,7 +4,6 @@
     import '#lib/assets/themes/mocha.css';
     // import latte from '#lib/assets/themes/latte.css?url';
     import favicon from '#lib/assets/favicon.svg';
-    import { DockMenu } from '#lib/components/dock-menu/index.ts';
     import { MenuNav } from '#lib/components/menu-nav/index.ts';
     import { ContactNav } from '#lib/components/contact-nav/index.ts';
     import { Toaster } from '#lib/components/ui/sonner/index.ts';

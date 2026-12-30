@@ -24,10 +24,10 @@
     >
         <DropdownMenu.Group>
             <a href={resumeEn} target="_blank" rel="noopener noreferrer">
-                <DropdownMenu.Item>English</DropdownMenu.Item>
+                <DropdownMenu.Item class="rounded-none">English</DropdownMenu.Item>
             </a>
             <a href={resumePt} target="_blank" rel="noopener noreferrer">
-                <DropdownMenu.Item>Portuguese</DropdownMenu.Item>
+                <DropdownMenu.Item class="rounded-none">Portuguese</DropdownMenu.Item>
             </a>
         </DropdownMenu.Group>
     </DropdownMenu.Content>
