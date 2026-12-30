@@ -23,9 +23,7 @@
             <Separator class="mx-auto h-0.5 data-[orientation=horizontal]:w-full" />
         </div>
 
-        <BlogSection
-            class="min-h-[calc(100vh-(9rem*2))] scroll-mt-32 lg:min-h-[calc(100vh-(10.25rem*2))] lg:scroll-mt-header-height"
-        />
+        <BlogSection class="scroll-mt-32 lg:scroll-mt-header-height" />
 
         <div class="w-full px-5 py-10">
             <Separator class="mx-auto h-0.5 data-[orientation=horizontal]:w-full" />

@@ -108,17 +108,10 @@
 
     <!-- Main -->
     <main
-        class="mx-auto w-full max-w-6xl flex-1 overflow-x-hidden overflow-y-auto pt-header-height pb-40 md:border-x"
+        class="mx-auto w-full max-w-6xl flex-1 overflow-x-hidden overflow-y-auto pt-header-height md:border-x"
     >
         {@render children?.()}
     </main>
-
-    <!-- Dock Menu -->
-    <!--<div
-        class="fixed bottom-10 left-1/2 z-50 w-full -translate-x-1/2 bg-linear-to-b from-transparent to-background"
-    >
-        <DockMenu {data} {activeSection} />
-    </div>-->
 
     <div class="mx-auto w-full max-w-6xl md:border-x">
         <footer

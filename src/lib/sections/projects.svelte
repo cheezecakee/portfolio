@@ -14,7 +14,7 @@
     } = $props();
 </script>
 
-<div id="projects" class={cn('mx-auto flex w-full flex-col items-start px-5', className)}>
+<div id="projects" class={cn('mx-auto flex w-full flex-col px-5', className)}>
     <h2 class="mb-2 text-xl font-bold">Projects</h2>
 
     {#if meta?.error}
