@@ -44,61 +44,66 @@
     const { form: formData, enhance } = form;
 </script>
 
-<form method="POST" use:enhance class="space-y-5 p-4">
+<form method="POST" use:enhance class="">
     <!-- Name -->
-    <Form.Field {form} name="name">
+    <Form.Field {form} name="name" class="space-y-0 border-b">
         <Form.Control>
             {#snippet children({ props })}
-                <div class="flex flex-col gap-2">
-                    <Form.Label class="text-xs font-medium tracking-wider uppercase"
-                        >Name</Form.Label
-                    >
-                    <Input
-                        {...props}
-                        bind:value={$formData.name}
-                        placeholder="Your name"
-                        class="h-12 w-full rounded-none"
-                    />
+                <div class="flex flex-col gap-1">
+                    <Form.Label class="flex-col items-start p-4 text-xs font-medium tracking-wider"
+                        >Name
+                        <Input
+                            {...props}
+                            bind:value={$formData.name}
+                            placeholder="Your name"
+                            class="w-full rounded-none border-0 px-0 focus-visible:ring-0 dark:bg-transparent"
+                        />
+                    </Form.Label>
                 </div>
             {/snippet}
         </Form.Control>
-        <Form.FieldErrors />
+        <Form.FieldErrors class="px-4 pb-4 empty:hidden" />
     </Form.Field>
 
     <!-- Email -->
-    <Form.Field {form} name="email">
+    <Form.Field {form} name="email" class="space-y-0 border-b ">
         <Form.Control>
             {#snippet children({ props })}
-                <div class="flex flex-col gap-2">
-                    <Form.Label class="text-xs font-medium tracking-wider uppercase"
-                        >Email</Form.Label
-                    >
-                    <Input
-                        {...props}
-                        type="email"
-                        bind:value={$formData.email}
-                        placeholder="your.email@example.com"
-                        class="h-12 w-full rounded-none"
-                    />
+                <div class="flex flex-col gap-1">
+                    <Form.Label class="flex-col items-start p-4 text-xs font-medium tracking-wider"
+                        >Email
+                        <Input
+                            {...props}
+                            type="email"
+                            bind:value={$formData.email}
+                            placeholder="your.email@example.com"
+                            class="w-full rounded-none border-0 px-0 focus-visible:ring-0 dark:bg-transparent"
+                        />
+                    </Form.Label>
                 </div>
             {/snippet}
         </Form.Control>
-        <Form.FieldErrors />
+        <Form.FieldErrors class="px-4 pb-4 empty:hidden" />
     </Form.Field>
 
     <!-- Subject -->
-    <Form.Field {form} name="subject">
+    <Form.Field {form} name="subject" class="space-y-0 border-b p-4">
         <Form.Control>
             {#snippet children({ props })}
-                <div class="flex flex-col gap-2">
-                    <Form.Label class="text-xs font-medium tracking-wider uppercase"
-                        >Subject</Form.Label
-                    >
+                <div class="flex flex-col gap-1">
+                    <Form.Label class="text-xs font-medium tracking-wider select-none"
+                        >Subject
+                    </Form.Label>
                     <Select.Root type="single" bind:value={$formData.subject} name={props.name}>
-                        <Select.Trigger {...props} class="h-12 w-full rounded-none">
+                        <Select.Trigger
+                            {...props}
+                            class="w-full rounded-none border-0 px-0 focus-visible:ring-0 dark:bg-transparent dark:hover:bg-transparent"
+                        >
                             {$formData.subject || 'Select a subject'}
                         </Select.Trigger>
-                        <Select.Content class="rounded-none">
+                        <Select.Content
+                            class="rounded-none data-[state=closed]:animate-none data-[state=open]:animate-none"
+                        >
                             {#each Object.entries(Subjects) as [key, value] (key)}
                                 <Select.Item class="rounded-none" {value}>
                                     {value}
@@ -109,36 +114,29 @@
                 </div>
             {/snippet}
         </Form.Control>
-        <Form.FieldErrors />
+        <Form.FieldErrors class="px-4 pb-4 empty:hidden" />
     </Form.Field>
 
     <!-- Message -->
-    <Form.Field {form} name="message">
+    <Form.Field {form} name="message" class="space-y-0 border-b">
         <Form.Control>
             {#snippet children({ props })}
-                <div class="flex flex-col gap-2">
-                    <Form.Label class="text-xs font-medium tracking-wider uppercase"
-                        >Message</Form.Label
-                    >
-                    <Textarea
-                        {...props}
-                        bind:value={$formData.message}
-                        placeholder="Your message..."
-                        rows={5}
-                        class="w-full rounded-none"
-                    />
+                <div class="flex flex-col gap-1">
+                    <Form.Label class="flex-col items-start p-4 text-xs font-medium tracking-wider"
+                        >Message
+                        <Textarea
+                            {...props}
+                            bind:value={$formData.message}
+                            placeholder="Your message..."
+                            rows={5}
+                            class="w-full rounded-none border-0 px-0 focus-visible:ring-0 dark:bg-transparent"
+                        />
+                    </Form.Label>
                 </div>
             {/snippet}
         </Form.Control>
-        <Form.FieldErrors />
+        <Form.FieldErrors class="px-4 pb-4 empty:hidden" />
     </Form.Field>
 
-    <Form.Button variant="outline" class="w-full rounded-none py-4 text-sm font-medium">
-        <ShineBorder
-            class="opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            shineColor="#ffffff"
-        />
-
-        Send
-    </Form.Button>
+    <Form.Button variant="outline" class="h-12 w-full rounded-none border-0">Send</Form.Button>
 </form>
