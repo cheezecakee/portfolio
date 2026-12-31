@@ -2,7 +2,70 @@
     import Button from '#lib/components/ui/button/button.svelte';
     import { cn } from '#lib/utils.ts';
     import { Separator } from '#lib/components/ui/separator/index.ts';
+
+    import type { TreeEntry } from '#lib/server/projects.ts';
+
     let { data } = $props();
+    let selectedPath = $state('');
+
+    interface TreeNode {
+        name: string;
+        path: string;
+        children?: TreeNode[];
+    }
+
+    function buildTree(entry: TreeEntry[]): TreeNode[] {
+        const byPath = new Map<string, TreeNode>();
+
+        const nodes: TreeNode[] = [];
+
+        for (const tree of entry) {
+            const node: TreeNode = {
+                name: tree.path.split('/').at(-1) ?? tree.path,
+                path: tree.path
+            };
+
+            byPath.set(tree.path, node);
+
+            const parentPath = tree.path.split('/').slice(0, -1).join('/');
+
+            const parent = byPath.get(parentPath);
+
+            if (parent) {
+                parent.children ??= [];
+                parent.children.push(node);
+            } else {
+                nodes.push(node);
+            }
+        }
+
+        sortNodes(nodes);
+
+        return nodes;
+    }
+
+    function compareNodes(a: TreeNode, b: TreeNode): number {
+        const aIsFolder = Boolean(a.children);
+        const bIsFolder = Boolean(b.children);
+
+        if (aIsFolder !== bIsFolder) {
+            return aIsFolder ? -1 : 1;
+        }
+
+        return a.name.localeCompare(b.name);
+    }
+
+    function sortNodes(nodes: TreeNode[]): void {
+        nodes.sort(compareNodes);
+
+        for (const node of nodes) {
+            if (node.children) {
+                sortNodes(node.children);
+            }
+        }
+    }
+
+    const tree = $derived(buildTree(data.tree));
 </script>
 
 <div class="mx-auto flex flex-col space-y-6 px-5 py-6">
@@ -61,9 +124,39 @@
         </div>
         <div class="p-6 md:border-t">
             <h2 class="text-base font-bold">Files</h2>
+            {#snippet branch(nodes: TreeNode[])}
+                {#each nodes as node (node.path)}
+                    {#if node.children}
+                        <details>
+                            <summary
+                                class="cursor-pointer py-1 text-sm font-bold select-none hover:bg-muted hover:bg-transparent dark:hover:bg-transparent"
+                                >{node.name}</summary
+                            >
+                            <div class="pl-4">{@render branch(node.children)}</div>
+                        </details>
+                    {:else}
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            class={cn(
+                                'w-full cursor-pointer justify-start rounded-none pl-3.5 text-muted-foreground hover:bg-transparent hover:text-muted-foreground dark:hover:bg-transparent',
+                                selectedPath === node.path && 'bg-muted text-foreground'
+                            )}
+                            onclick={() => {
+                                selectedPath = node.path;
+                                console.log(node.path);
+                            }}
+                        >
+                            {node.name}
+                        </Button>
+                    {/if}
+                {/each}
+            {/snippet}
+            {@render branch(tree)}
         </div>
         <div class="p-6 md:col-span-3 md:border-t">
             <h2 class="text-base font-bold">Code</h2>
+            <p>{selectedPath}</p>
         </div>
     </div>
 </div>
