@@ -3,7 +3,7 @@
 	import MagicCard from '#lib/components/ui/magic-card/magic-card.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import ShineBorder from '#lib/components/ui/shine-border/shine-border.svelte';
-	import type { ProcessedProject } from '../../../routes/+page.server';
+	import type { ProcessedProject } from '#lib/server/projects.ts';
 
 	export const className = '';
 	export let project: ProcessedProject;

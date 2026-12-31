@@ -1,7 +1,7 @@
 <script lang="ts">
     import { BentoGrid, ProjectCard } from '#lib/components/bento-grid/index.ts';
     import { cn } from '#lib/utils.ts';
-    import type { ProcessedProject } from '../../routes/+page.server';
+    import type { ProcessedProject } from '#lib/server/projects.ts';
 
     let {
         class: className,
@@ -25,7 +25,7 @@
         <div class="w-full">
             <div class="grid grid-cols-1 gap-px border bg-border md:grid-cols-2">
                 {#each projects as project (project.id)}
-                    <a href="#" class="bg-background p-6 hover:bg-muted">
+                    <a href="/projects/{project.slug}" class="bg-background p-6 hover:bg-muted">
                         <h3 class="mb-2 text-lg font-bold">{project.title}</h3>
 
                         <div class="flex flex-col gap-3">
