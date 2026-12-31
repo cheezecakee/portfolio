@@ -18,7 +18,7 @@
     <h2 class="mb-2 text-xl font-bold">Projects</h2>
 
     {#if meta?.error}
-        <p class="px-5 text-sm text-neutral-500 dark:text-neutral-400">
+        <p class="px-5 text-sm text-muted-foreground">
             Unable to load projects from GitHub. Please try again later.
         </p>
     {:else if projects.length > 0}
@@ -44,7 +44,7 @@
                     href="https://github.com/cheezecakee?tab=repositories"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center text-sm text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                    class="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                     View all projects on GitHub ->
                 </a>
@@ -53,10 +53,10 @@
     {:else}
         <div class="w-full border p-6">
             <div>
-                <h3 class="text-lg font-medium text-neutral-900 dark:text-neutral-100">
+                <h3 class="text-lg font-medium text-foreground">
                     No projects found
                 </h3>
-                <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+                <p class="mt-1 text-sm text-muted-foreground">
                     Projects will appear here once they're available.
                 </p>
             </div>

@@ -138,5 +138,5 @@
         <Form.FieldErrors class="px-4 pb-4 empty:hidden" />
     </Form.Field>
 
-    <Form.Button variant="outline" class="h-12 w-full rounded-none border-0">Send</Form.Button>
+    <Form.Button class="h-12 w-full rounded-none border-0 bg-primary text-primary-foreground hover:bg-primary/80">Send</Form.Button>
 </form>

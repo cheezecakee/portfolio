@@ -62,18 +62,18 @@
 		</div>
 	</div>
 
-	<hr class="border-white/10" />
+	<hr class="border-border" />
 
 	<!-- Content  -->
 	<div class="flex-1 py-5">
 		{@render children?.()}
 	</div>
 
-	<hr class="border-white/10" />
+	<hr class="border-border" />
 
 	<!-- Footer -->
 	<div class="flex justify-between">
-		<a href="/#blog" class="text-sm text-foreground/40 hover:text-foreground/80">← Back to blog</a>
+		<a href="/#blog" class="text-sm text-primary hover:text-foreground">← Back to blog</a>
 		<button
 			onclick={copyLink}
 			class="text-foreground/40 transition hover:text-foreground/80"

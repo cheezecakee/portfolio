@@ -12,7 +12,7 @@
                 {...props}
                 variant="default"
                 size="lg"
-                class="rounded-none border-foreground bg-foreground text-background hover:bg-foreground/90"
+                class="rounded-none border-primary bg-primary text-primary-foreground hover:bg-primary/80 md:w-28"
                 aria-label="Resume"
             >
                 Resume
@@ -20,7 +20,7 @@
         {/snippet}
     </DropdownMenu.Trigger>
     <DropdownMenu.Content
-        class="rounded-none border-none bg-foreground text-center text-sm leading-none font-medium tracking-tight text-background lg:text-lg"
+        class="rounded-none border-none bg-primary text-center text-sm leading-none font-medium tracking-tight text-primary-foreground lg:text-lg"
     >
         <DropdownMenu.Group>
             <a href={resumeEn} target="_blank" rel="noopener noreferrer">

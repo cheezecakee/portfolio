@@ -48,7 +48,7 @@
         <Button
             variant="outline"
             size="lg" 
-            class='rounded-none border-foreground text-foreground hover:border-foreground/30'
+            class='rounded-none border-foreground text-foreground hover:border-foreground/30 md:w-14'
             aria-label={contactItem.label}
             onclick={() => handleNavigationClick(contactItem)}
         >
